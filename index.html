@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>侯允哲 - Player Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --neon-green: #39ff14;
+      --neon-blue: #00f0ff;
+      --neon-pink: #ff2d95;
+      --neon-yellow: #ffe600;
+      --dark-bg: #0a0a1a;
+      --card-bg: #141428;
+    }
+
+    body {
+      background: var(--dark-bg);
+      color: #fff;
+      font-family: 'Press Start 2P', monospace;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Starfield background */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background:
+        radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.8), transparent),
+        radial-gradient(1px 1px at 30% 60%, rgba(255,255,255,0.6), transparent),
+        radial-gradient(1px 1px at 50% 10%, rgba(255,255,255,0.5), transparent),
+        radial-gradient(1px 1px at 70% 80%, rgba(255,255,255,0.7), transparent),
+        radial-gradient(1px 1px at 90% 40%, rgba(255,255,255,0.4), transparent),
+        radial-gradient(2px 2px at 15% 85%, var(--neon-blue), transparent),
+        radial-gradient(2px 2px at 85% 15%, var(--neon-pink), transparent),
+        radial-gradient(1px 1px at 25% 45%, rgba(255,255,255,0.3), transparent),
+        radial-gradient(1px 1px at 55% 75%, rgba(255,255,255,0.5), transparent),
+        radial-gradient(1px 1px at 80% 55%, rgba(255,255,255,0.6), transparent);
+      z-index: -1;
+      animation: twinkle 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.6; }
+      100% { opacity: 1; }
+    }
+
+    /* Scanline effect */
+    body::after {
+      content: '';
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,0,0,0.08) 2px,
+        rgba(0,0,0,0.08) 4px
+      );
+      z-index: 100;
+      pointer-events: none;
+    }
+
+    /* Top bar */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 24px;
+      background: linear-gradient(90deg, var(--neon-pink), var(--neon-blue));
+      font-size: 10px;
+      letter-spacing: 2px;
+    }
+
+    .top-bar .hp-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hp-fill {
+      width: 120px;
+      height: 14px;
+      background: #333;
+      border: 2px solid #fff;
+      border-radius: 2px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hp-fill-inner {
+      width: 100%;
+      height: 100%;
+      background: var(--neon-green);
+      animation: pulse-hp 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse-hp {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+
+    /* Hero section */
+    .hero {
+      text-align: center;
+      padding: 60px 20px 40px;
+      position: relative;
+    }
+
+    .hero-title {
+      font-size: clamp(28px, 6vw, 56px);
+      color: var(--neon-yellow);
+      text-shadow:
+        0 0 10px var(--neon-yellow),
+        0 0 30px var(--neon-yellow),
+        0 0 60px rgba(255,230,0,0.4);
+      animation: glow-text 2s ease-in-out infinite alternate;
+      margin-bottom: 16px;
+    }
+
+    @keyframes glow-text {
+      0% { text-shadow: 0 0 10px var(--neon-yellow), 0 0 30px var(--neon-yellow); }
+      100% { text-shadow: 0 0 20px var(--neon-yellow), 0 0 50px var(--neon-yellow), 0 0 80px rgba(255,230,0,0.5); }
+    }
+
+    .hero-subtitle {
+      font-size: clamp(10px, 2vw, 16px);
+      color: var(--neon-blue);
+      letter-spacing: 4px;
+      animation: blink-cursor 1s step-end infinite;
+    }
+
+    @keyframes blink-cursor {
+      50% { opacity: 0; }
+    }
+
+    .hero-avatar {
+      width: 160px;
+      height: 160px;
+      margin: 30px auto;
+      border-radius: 50%;
+      border: 4px solid var(--neon-green);
+      box-shadow: 0 0 30px var(--neon-green), inset 0 0 30px rgba(57,255,20,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 80px;
+      background: var(--card-bg);
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    /* Birthday countdown */
+    .birthday-banner {
+      background: linear-gradient(90deg, transparent, var(--neon-pink), var(--neon-blue), transparent);
+      padding: 16px;
+      text-align: center;
+      font-size: 12px;
+      letter-spacing: 2px;
+      margin: 0 20px;
+      border-radius: 8px;
+      animation: rainbow-shift 4s linear infinite;
+    }
+
+    @keyframes rainbow-shift {
+      0% { filter: hue-rotate(0deg); }
+      100% { filter: hue-rotate(360deg); }
+    }
+
+    /* Stats cards */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      padding: 40px 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      border: 2px solid;
+      border-radius: 12px;
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-6px) scale(1.02);
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+      animation: shine 3s linear infinite;
+    }
+
+    @keyframes shine {
+      100% { left: 100%; }
+    }
+
+    .stat-card.food {
+      border-color: var(--neon-yellow);
+      box-shadow: 0 0 20px rgba(255,230,0,0.2);
+    }
+    .stat-card.food:hover {
+      box-shadow: 0 0 40px rgba(255,230,0,0.4);
+    }
+
+    .stat-card.game {
+      border-color: var(--neon-green);
+      box-shadow: 0 0 20px rgba(57,255,20,0.2);
+    }
+    .stat-card.game:hover {
+      box-shadow: 0 0 40px rgba(57,255,20,0.4);
+    }
+
+    .stat-card.sport {
+      border-color: var(--neon-pink);
+      box-shadow: 0 0 20px rgba(255,45,149,0.2);
+    }
+    .stat-card.sport:hover {
+      box-shadow: 0 0 40px rgba(255,45,149,0.4);
+    }
+
+    .stat-card.birthday-card {
+      border-color: var(--neon-blue);
+      box-shadow: 0 0 20px rgba(0,240,255,0.2);
+    }
+    .stat-card.birthday-card:hover {
+      box-shadow: 0 0 40px rgba(0,240,255,0.4);
+    }
+
+    .card-icon {
+      font-size: 64px;
+      margin-bottom: 16px;
+      display: block;
+      animation: bounce 2s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .card-label {
+      font-size: 10px;
+      letter-spacing: 3px;
+      color: #888;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .card-value {
+      font-size: clamp(14px, 3vw, 20px);
+      line-height: 1.6;
+    }
+
+    .stat-card.food .card-value { color: var(--neon-yellow); }
+    .stat-card.game .card-value { color: var(--neon-green); }
+    .stat-card.sport .card-value { color: var(--neon-pink); }
+    .stat-card.birthday-card .card-value { color: var(--neon-blue); }
+
+    .card-detail {
+      font-size: 9px;
+      color: #aaa;
+      margin-top: 12px;
+      line-height: 2;
+    }
+
+    /* Pixel art decorations */
+    .pixel-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      padding: 20px;
+      font-size: 32px;
+      flex-wrap: wrap;
+    }
+
+    .pixel-row span {
+      animation: pop 0.6s ease-out both;
+    }
+
+    .pixel-row span:nth-child(1) { animation-delay: 0.1s; }
+    .pixel-row span:nth-child(2) { animation-delay: 0.2s; }
+    .pixel-row span:nth-child(3) { animation-delay: 0.3s; }
+    .pixel-row span:nth-child(4) { animation-delay: 0.4s; }
+    .pixel-row span:nth-child(5) { animation-delay: 0.5s; }
+    .pixel-row span:nth-child(6) { animation-delay: 0.6s; }
+    .pixel-row span:nth-child(7) { animation-delay: 0.7s; }
+    .pixel-row span:nth-child(8) { animation-delay: 0.8s; }
+
+    @keyframes pop {
+      0% { transform: scale(0); opacity: 0; }
+      80% { transform: scale(1.2); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Roblox section */
+    .roblox-section {
+      max-width: 1200px;
+      margin: 20px auto;
+      padding: 0 24px;
+    }
+
+    .roblox-banner {
+      background: var(--card-bg);
+      border: 2px solid var(--neon-green);
+      border-radius: 12px;
+      padding: 32px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .roblox-banner h2 {
+      font-size: clamp(14px, 3vw, 24px);
+      color: var(--neon-green);
+      text-shadow: 0 0 10px var(--neon-green);
+      margin-bottom: 20px;
+    }
+
+    .monster-parade {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 48px;
+      margin: 20px 0;
+    }
+
+    .monster-parade span {
+      display: inline-block;
+      animation: monster-walk 1s ease-in-out infinite alternate;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .monster-parade span:hover {
+      transform: scale(1.5) rotate(10deg);
+    }
+
+    .monster-parade span:nth-child(odd) {
+      animation-direction: alternate-reverse;
+    }
+
+    @keyframes monster-walk {
+      0% { transform: translateY(0) rotate(-5deg); }
+      100% { transform: translateY(-10px) rotate(5deg); }
+    }
+
+    .catch-text {
+      font-size: 11px;
+      color: var(--neon-green);
+      margin-top: 16px;
+      letter-spacing: 2px;
+    }
+
+    /* Dodgeball section */
+    .dodgeball-section {
+      max-width: 1200px;
+      margin: 20px auto;
+      padding: 0 24px;
+    }
+
+    .dodgeball-field {
+      background: var(--card-bg);
+      border: 2px solid var(--neon-pink);
+      border-radius: 12px;
+      padding: 32px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .dodgeball-field h2 {
+      font-size: clamp(14px, 3vw, 24px);
+      color: var(--neon-pink);
+      text-shadow: 0 0 10px var(--neon-pink);
+      margin-bottom: 16px;
+    }
+
+    .ball-animation {
+      position: relative;
+      height: 80px;
+      margin: 20px 0;
+    }
+
+    .ball {
+      font-size: 40px;
+      position: absolute;
+      animation: throw-ball 2s ease-in-out infinite;
+    }
+
+    @keyframes throw-ball {
+      0% { left: 10%; top: 40px; transform: rotate(0deg); }
+      50% { left: 50%; top: 0; transform: rotate(360deg); }
+      100% { left: 90%; top: 40px; transform: rotate(720deg); }
+    }
+
+    .skill-bars {
+      text-align: left;
+      max-width: 400px;
+      margin: 20px auto;
+    }
+
+    .skill-bar-item {
+      margin-bottom: 16px;
+    }
+
+    .skill-bar-label {
+      font-size: 9px;
+      color: var(--neon-pink);
+      margin-bottom: 6px;
+      letter-spacing: 2px;
+    }
+
+    .skill-bar-track {
+      height: 16px;
+      background: #222;
+      border: 2px solid var(--neon-pink);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .skill-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--neon-pink), var(--neon-yellow));
+      border-radius: 2px;
+      animation: fill-bar 2s ease-out forwards;
+      width: 0;
+    }
+
+    @keyframes fill-bar {
+      to { width: var(--fill); }
+    }
+
+    /* McDonalds section */
+    .fries-section {
+      max-width: 1200px;
+      margin: 20px auto;
+      padding: 0 24px;
+    }
+
+    .fries-card {
+      background: var(--card-bg);
+      border: 2px solid var(--neon-yellow);
+      border-radius: 12px;
+      padding: 32px;
+      text-align: center;
+    }
+
+    .fries-card h2 {
+      font-size: clamp(14px, 3vw, 24px);
+      color: var(--neon-yellow);
+      text-shadow: 0 0 10px var(--neon-yellow);
+      margin-bottom: 16px;
+    }
+
+    .fries-rain {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      font-size: 40px;
+      margin: 16px 0;
+      flex-wrap: wrap;
+    }
+
+    .fries-rain span {
+      display: inline-block;
+      animation: fry-drop 1.5s ease-in-out infinite;
+    }
+
+    .fries-rain span:nth-child(1) { animation-delay: 0s; }
+    .fries-rain span:nth-child(2) { animation-delay: 0.15s; }
+    .fries-rain span:nth-child(3) { animation-delay: 0.3s; }
+    .fries-rain span:nth-child(4) { animation-delay: 0.45s; }
+    .fries-rain span:nth-child(5) { animation-delay: 0.6s; }
+    .fries-rain span:nth-child(6) { animation-delay: 0.75s; }
+    .fries-rain span:nth-child(7) { animation-delay: 0.9s; }
+
+    @keyframes fry-drop {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      25% { transform: translateY(-15px) rotate(-10deg); }
+      75% { transform: translateY(5px) rotate(5deg); }
+    }
+
+    .fries-rating {
+      font-size: 10px;
+      color: var(--neon-yellow);
+      margin-top: 12px;
+      letter-spacing: 2px;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 40px 20px;
+      font-size: 10px;
+      color: #555;
+      letter-spacing: 2px;
+    }
+
+    .footer .level-up {
+      color: var(--neon-green);
+      font-size: 12px;
+      margin-bottom: 12px;
+      animation: glow-text 2s ease-in-out infinite alternate;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+        padding: 20px 16px;
+      }
+      .hero { padding: 40px 16px 20px; }
+      .hero-avatar { width: 120px; height: 120px; font-size: 60px; }
+      .monster-parade, .fries-rain { font-size: 36px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top bar - game HUD style -->
+  <div class="top-bar">
+    <div>PLAYER 1</div>
+    <div class="hp-bar">
+      HP <div class="hp-fill"><div class="hp-fill-inner"></div></div> MAX
+    </div>
+    <div>LV 11</div>
+  </div>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-avatar">🎮</div>
+    <h1 class="hero-title">侯允哲</h1>
+    <p class="hero-subtitle">PRESS START TO PLAY ▶</p>
+  </section>
+
+  <!-- Birthday banner -->
+  <div class="birthday-banner">
+    🎂 BIRTHDAY: JUNE 11, 2015 &nbsp;|&nbsp; AGE: 11 &nbsp;|&nbsp; ZODIAC: ♊ GEMINI 🎂
+  </div>
+
+  <!-- Pixel art decoration -->
+  <div class="pixel-row">
+    <span>⭐</span>
+    <span>🎮</span>
+    <span>🍟</span>
+    <span>🏐</span>
+    <span>👾</span>
+    <span>🔥</span>
+    <span>⚡</span>
+    <span>🎯</span>
+  </div>
+
+  <!-- Stats cards -->
+  <div class="stats-grid">
+    <div class="stat-card food">
+      <span class="card-icon">🍟</span>
+      <div class="card-label">FAVORITE FOOD</div>
+      <div class="card-value">麥當勞薯條</div>
+      <div class="card-detail">McDonald's French Fries<br>CRISPY LEVEL: ★★★★★</div>
+    </div>
+
+    <div class="stat-card game">
+      <span class="card-icon">👾</span>
+      <div class="card-label">FAVORITE GAME</div>
+      <div class="card-value">Roblox<br>抓一隻怪獸</div>
+      <div class="card-detail">MONSTERS CAUGHT: ∞<br>STATUS: MASTER TRAINER</div>
+    </div>
+
+    <div class="stat-card sport">
+      <span class="card-icon">🏐</span>
+      <div class="card-label">FAVORITE SPORT</div>
+      <div class="card-value">躲避球</div>
+      <div class="card-detail">DODGEBALL CHAMPION<br>DODGE RATE: 99.9%</div>
+    </div>
+
+    <div class="stat-card birthday-card">
+      <span class="card-icon">🎂</span>
+      <div class="card-label">BORN ON</div>
+      <div class="card-value">2015.06.11</div>
+      <div class="card-detail">GEMINI ♊<br>POWER LEVEL: OVER 9000!</div>
+    </div>
+  </div>
+
+  <!-- Roblox Monster Section -->
+  <section class="roblox-section">
+    <div class="roblox-banner">
+      <h2>🎮 ROBLOX 怪獸大師 🎮</h2>
+      <p style="font-size:10px; color:#aaa; line-height:2;">
+        在 Roblox 的世界裡<br>
+        我是最強的怪獸訓練師！
+      </p>
+      <div class="monster-parade">
+        <span>🐉</span>
+        <span>👻</span>
+        <span>🦖</span>
+        <span>🐲</span>
+        <span>👹</span>
+        <span>🦕</span>
+        <span>🐙</span>
+        <span>👽</span>
+        <span>🦇</span>
+        <span>🐺</span>
+      </div>
+      <p class="catch-text">▶ GOTTA CATCH 'EM ALL! ◀</p>
+    </div>
+  </section>
+
+  <!-- Dodgeball Section -->
+  <section class="dodgeball-section">
+    <div class="dodgeball-field">
+      <h2>🏐 躲避球高手 🏐</h2>
+      <div class="ball-animation">
+        <span class="ball">🏐</span>
+      </div>
+      <div class="skill-bars">
+        <div class="skill-bar-item">
+          <div class="skill-bar-label">閃躲速度 DODGE SPEED</div>
+          <div class="skill-bar-track">
+            <div class="skill-bar-fill" style="--fill: 95%"></div>
+          </div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-label">投球力量 THROW POWER</div>
+          <div class="skill-bar-track">
+            <div class="skill-bar-fill" style="--fill: 88%"></div>
+          </div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-label">反應能力 REACTION</div>
+          <div class="skill-bar-track">
+            <div class="skill-bar-fill" style="--fill: 92%"></div>
+          </div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-label">團隊合作 TEAMWORK</div>
+          <div class="skill-bar-track">
+            <div class="skill-bar-fill" style="--fill: 100%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fries Section -->
+  <section class="fries-section">
+    <div class="fries-card">
+      <h2>🍟 薯條狂熱者 🍟</h2>
+      <div class="fries-rain">
+        <span>🍟</span>
+        <span>🍔</span>
+        <span>🍟</span>
+        <span>🥤</span>
+        <span>🍟</span>
+        <span>🍔</span>
+        <span>🍟</span>
+      </div>
+      <p style="font-size:10px; color: var(--neon-yellow); line-height:2;">
+        薯條要趁熱吃<br>
+        加番茄醬是基本<br>
+        大薯永遠不夠吃！
+      </p>
+      <div class="fries-rating">
+        FRIES ADDICTION LEVEL: ████████████ MAX
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="level-up">★ LEVEL UP! ★</div>
+    <p>PLAYER: 侯允哲 &nbsp;|&nbsp; EST. 2015 &nbsp;|&nbsp; GAME ON!</p>
+    <br>
+    <div class="pixel-row" style="font-size: 20px;">
+      <span>🎮</span>
+      <span>🍟</span>
+      <span>🏐</span>
+      <span>👾</span>
+    </div>
+  </footer>
+
+</body>
+</html>
